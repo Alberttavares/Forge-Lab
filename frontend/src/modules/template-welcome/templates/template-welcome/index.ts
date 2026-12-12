@@ -1,0 +1,1 @@
+export { TemplateWelcomeTemplate } from "./TemplateWelcomeTemplate";

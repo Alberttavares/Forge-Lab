@@ -1,0 +1,1 @@
+export { HeroCanvasArtwork } from "./HeroCanvasArtwork";

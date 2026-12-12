@@ -8,7 +8,7 @@
 
 Para reportar uma vulnerabilidade de forma privada, utilize o **GitHub Private Vulnerability Reporting** na aba **Security** deste repositório:
 
-- [Reportar vulnerabilidade de segurança](https://github.com/Alberttavares/personal-project_template/security/advisories/new)
+- [Reportar vulnerabilidade de segurança](https://github.com/Alberttavares/Forge-Lab/security/advisories/new)
 
 Não abra Issues públicas para tratar questões de segurança.
 
