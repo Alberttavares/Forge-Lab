@@ -1,0 +1,35 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment files (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build & Cache
+.next/
+out/
+build/
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+*.tsbuildinfo
+
+# Logs & Runtime
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+storage/*.key
+database/*.sqlite
+database/*.sqlite-journal
