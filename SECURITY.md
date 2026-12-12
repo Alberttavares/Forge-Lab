@@ -6,9 +6,11 @@
 
 ### Canal privado de contato
 
-> **Aviso ao mantenedor:** ainda não há um endereço de e-mail dedicado de segurança ou canal externo privado configurado neste repositório. Antes de receber relatos externos, o mantenedor deve habilitar o **GitHub Private Vulnerability Reporting** (em **Settings -> Security -> Code security -> Private vulnerability reporting**) e/ou cadastrar um endereço de contato privado neste arquivo.
+Para reportar uma vulnerabilidade de forma privada, utilize o **GitHub Private Vulnerability Reporting** na aba **Security** deste repositório:
 
-Enquanto um e-mail dedicado não for configurado pelo mantenedor, utilize o **GitHub Private Vulnerability Reporting** na aba **Security** do repositório (quando habilitado) ou entre em contato de forma privada com o mantenedor antes de abrir qualquer registro público.
+- [Reportar vulnerabilidade de segurança](https://github.com/Alberttavares/personal-project_template/security/advisories/new)
+
+Não abra Issues públicas para tratar questões de segurança.
 
 ## O que incluir no relatório
 

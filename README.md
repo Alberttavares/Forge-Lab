@@ -264,7 +264,7 @@ Click **Use this template** -> **Create a new repository** on GitHub, then clone
 ### Option B: Manual Clone
 
 ```bash
-git clone <template-repo-url> my-new-project
+git clone https://github.com/Alberttavares/personal-project_template.git my-new-project
 cd my-new-project
 rm -rf .git
 git init
