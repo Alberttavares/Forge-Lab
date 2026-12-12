@@ -1,0 +1,1 @@
+export { FooterCanvasArtwork } from "./FooterCanvasArtwork";

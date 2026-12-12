@@ -6,23 +6,17 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-import { AxiosHttpClient } from "@/infrastructure/http";
-import {
-  HttpHealthService,
-  type HealthServiceContract,
-} from "@/modules/system-health/services/health-service";
+import { AxiosHttpClient, type HttpClient } from "@/infrastructure/http";
 
 export interface AppServices {
-  healthService: HealthServiceContract;
+  httpClient: HttpClient;
 }
 
 const ServiceContext = createContext<AppServices | null>(null);
 
 function createDefaultServices(): AppServices {
-  const httpClient = new AxiosHttpClient();
-
   return {
-    healthService: new HttpHealthService(httpClient),
+    httpClient: new AxiosHttpClient(),
   };
 }
 

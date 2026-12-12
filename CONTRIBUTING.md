@@ -1,6 +1,6 @@
 # Guia de Contribuição
 
-Obrigado pelo interesse em contribuir com este repositório. Este projeto é um template full stack reutilizável composto por duas aplicações independentes:
+Obrigado pelo interesse em contribuir com o **Forge Lab**. Este projeto é um template full stack reutilizável composto por duas aplicações independentes:
 
 - `backend/`: API REST modular em PHP (`^8.2`) + Laravel (`^12.0`).
 - `frontend/`: aplicação Next.js (`16.5.1` App Router) + React (`19.3.1`) + TypeScript (`strict`) + Styled Components (`^6.7.0`) + Axios (`^1.22.0`), gerenciada exclusivamente com **Yarn (`4.16.0`) via Corepack**.
@@ -15,9 +15,9 @@ Como se trata de um template genérico, as contribuições devem preservar sua n
 2. **Clone** o seu fork localmente e adicione o repositório original como `upstream`:
 
    ```bash
-   git clone https://github.com/<seu-usuario>/personal-project_template.git
-   cd personal-project_template
-   git remote add upstream https://github.com/Alberttavares/personal-project_template.git
+   git clone https://github.com/<seu-usuario>/Forge-Lab.git
+   cd Forge-Lab
+   git remote add upstream https://github.com/Alberttavares/Forge-Lab.git
    ```
 
 ---
@@ -97,7 +97,7 @@ Exemplos:
 - `feat(backend): add structured request context to API error logging`
 - `fix(frontend): handle canceled requests in HttpError normalizer`
 - `docs: clarify Corepack setup for Linux containers`
-- `test(frontend): cover validation errors in HealthCheckPanel`
+- `test(frontend): cover MockHttpClient injection in ServiceProvider`
 
 ---
 

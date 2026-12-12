@@ -1,0 +1,1 @@
+export { FloatingTechLogo } from "./FloatingTechLogo";

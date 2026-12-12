@@ -4,9 +4,9 @@ import { AppProviders } from "./providers";
 import { StyledComponentsRegistry } from "./registry";
 
 export const metadata: Metadata = {
-  title: "Fullstack Project Template",
+  title: "Forge Lab",
   description:
-    "Reusable full-stack template with Laravel REST API and Next.js App Router + Styled Components.",
+    "Forge Lab — reusable full-stack template with Laravel REST API and Next.js App Router + Styled Components.",
 };
 
 export default function RootLayout({

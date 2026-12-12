@@ -9,8 +9,8 @@ frontend/src/
 ├── app/                # Next.js App Router entrypoints (layout, page, providers, registry)
 ├── config/             # Environment variable validation and runtime config
 ├── infrastructure/     # Concrete HTTP client (Axios adapter), errors, and test mocks
-├── modules/            # Feature/technical modules organized with Atomic Design
-│   └── system-health/
+├── modules/            # Feature modules organized with Atomic Design
+│   └── <module-name>/
 │       ├── atoms/
 │       ├── molecules/
 │       ├── organisms/
@@ -35,10 +35,10 @@ frontend/src/
 
 | Folder | Responsibility |
 | --- | --- |
-| `atoms/` | Basic, indivisible UI primitives specific to the module (e.g., `StatusBadge`). |
-| `molecules/` | Small compositions of atoms with one focused job (e.g., `HealthStatusCard`). |
-| `organisms/` | Complete interactive UI sections combining atoms, molecules, skeletons, and hooks (e.g., `HealthCheckPanel`). |
-| `templates/` | Page-level structural layout composing organisms without business rules or HTTP calls (e.g., `SystemHealthTemplate`). |
+| `atoms/` | Basic, indivisible UI primitives specific to the module. |
+| `molecules/` | Small compositions of atoms with one focused job. |
+| `organisms/` | Complete interactive UI sections combining atoms, molecules, skeletons, and hooks. |
+| `templates/` | Page-level structural layout composing organisms without business rules or HTTP calls. |
 | `hooks/` | React hooks managing UI state and calling injected service contracts. |
 | `services/` | Service contracts and HTTP implementations depending only on `HttpClient`. |
 | `mocks/` | Module fixtures and mock service factories for tests and isolated rendering. |

@@ -1,6 +1,6 @@
-# Full-Stack Project Template (Laravel + Next.js)
+# Forge Lab (Laravel + Next.js)
 
-Reusable full-stack repository template containing two independent applications in a single repository:
+Forge Lab is a reusable full-stack repository template containing two independent applications in a single repository:
 
 - **`backend/`**: PHP + Laravel REST API organized as a modular monolith (`Domain`, `Application`, `Infrastructure`, `Presentation`).
 - **`frontend/`**: Next.js (App Router) + React + TypeScript (strict) + Styled Components + Axios, organized by modules with Atomic Design and explicit Dependency Inversion.
@@ -79,8 +79,7 @@ No product-specific business domain, entities, or credentials are baked into thi
 │   │   ├── app/                     # Next.js App Router (layout, page, providers, registry)
 │   │   ├── config/                  # Runtime environment validation
 │   │   ├── infrastructure/          # HttpClient contract, AxiosHttpClient, HttpError, MockHttpClient
-│   │   ├── modules/
-│   │   │   └── system-health/       # Demonstrative module (Atomic Design + DI)
+│   │   ├── modules/                 # Feature modules (Atomic Design)
 │   │   ├── shared/                  # Reusable UI primitives, constants, types, ServiceProvider
 │   │   └── styles/                  # Theme tokens, GlobalStyle, DefaultTheme augmentation
 │   ├── .env.example
@@ -191,7 +190,7 @@ yarn dev
 # Listening on http://localhost:3000
 ```
 
-Open `http://localhost:3000` and click **Check API Health** to verify end-to-end communication with Laravel.
+Open `http://localhost:3000` to view the starter workspace.
 
 ---
 
@@ -264,7 +263,7 @@ Click **Use this template** -> **Create a new repository** on GitHub, then clone
 ### Option B: Manual Clone
 
 ```bash
-git clone https://github.com/Alberttavares/personal-project_template.git my-new-project
+git clone https://github.com/Alberttavares/Forge-Lab.git my-new-project
 cd my-new-project
 rm -rf .git
 git init
