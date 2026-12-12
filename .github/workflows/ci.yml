@@ -49,31 +49,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "pnpm"
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          cache: "yarn"
+          cache-dependency-path: frontend/yarn.lock
+
+      - name: Enable Corepack
+        run: corepack enable
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: yarn install --immutable
 
       - name: Typecheck
-        run: pnpm typecheck
+        run: yarn typecheck
 
       - name: Lint
-        run: pnpm lint
+        run: yarn lint
 
       - name: Test
-        run: pnpm test
+        run: yarn test
 
       - name: Build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
-        run: pnpm build
+        run: yarn build

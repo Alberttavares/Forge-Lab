@@ -26,7 +26,7 @@ No product-specific business domain, entities, or credentials are baked into thi
 | Technology | Version | Notes |
 | --- | --- | --- |
 | Node.js | `v22.13.0` | LTS runtime |
-| pnpm | `10.26.1` | Standardized package manager (`pnpm-lock.yaml`) |
+| Yarn | `4.16.0` | Standardized package manager via Corepack (`yarn.lock`, `packageManager`) |
 | Next.js | `16.5.1` | App Router (`compiler.styledComponents: true`) |
 | React / React DOM | `19.3.1` | Client/Server components |
 | TypeScript | `5.9.3` | Strict mode (`@/*` alias -> `./src/*`) |
@@ -42,7 +42,7 @@ No product-specific business domain, entities, or credentials are baked into thi
 - PHP `>= 8.2` (with standard Laravel extensions: `bcmath`, `ctype`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`, `tokenizer`, `xml`)
 - Composer `>= 2.2`
 - Node.js `>= 22.12.0` (or `^20.19.0`)
-- pnpm `>= 10` (or Corepack enabled with up-to-date signatures)
+- Corepack enabled (`corepack enable`) for Yarn `4.16.0`
 
 ---
 
@@ -84,11 +84,12 @@ No product-specific business domain, entities, or credentials are baked into thi
 │   │   ├── shared/                  # Reusable UI primitives, constants, types, ServiceProvider
 │   │   └── styles/                  # Theme tokens, GlobalStyle, DefaultTheme augmentation
 │   ├── .env.example
+│   ├── .yarnrc.yml
 │   ├── next.config.ts
 │   ├── package.json
-│   ├── pnpm-lock.yaml
 │   ├── tsconfig.json
-│   └── vitest.config.mts
+│   ├── vitest.config.mts
+│   └── yarn.lock
 ├── docs/
 │   ├── architecture/
 │   └── guides/
@@ -114,7 +115,8 @@ composer install
 
 ```bash
 cd frontend
-pnpm install
+corepack enable
+yarn install
 ```
 
 ---
@@ -177,7 +179,7 @@ curl -i http://127.0.0.1:8000/api/v1/health
 
 ```bash
 cd frontend
-pnpm dev
+yarn dev
 # Listening on http://localhost:3000
 ```
 
@@ -200,10 +202,10 @@ composer analyse     # PHPStan + Larastan static analysis
 
 ```bash
 cd frontend
-pnpm test            # Vitest unit and component tests
-pnpm typecheck       # TypeScript strict verification
-pnpm lint            # ESLint
-pnpm build           # Production Next.js build
+yarn test            # Vitest unit and component tests
+yarn typecheck       # TypeScript strict verification
+yarn lint            # ESLint
+yarn build           # Production Next.js build
 ```
 
 ---
@@ -274,4 +276,4 @@ Before deploying any project built from this template to production:
 - [ ] Set `CORS_ALLOWED_ORIGINS` strictly to your production frontend origin(s).
 - [ ] Configure `NEXT_PUBLIC_API_URL` to your production HTTPS API URL.
 - [ ] Configure API rate limiting, structured log shipping, and queue workers if background jobs are added.
-- [ ] Verify CI checks pass using committed lockfiles (`composer.lock`, `pnpm-lock.yaml`).
+- [ ] Verify CI checks pass using committed lockfiles (`composer.lock`, `yarn.lock`).
