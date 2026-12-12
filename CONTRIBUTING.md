@@ -17,7 +17,7 @@ Como se trata de um template genérico, as contribuições devem preservar sua n
    ```bash
    git clone https://github.com/<seu-usuario>/personal-project_template.git
    cd personal-project_template
-   git remote add upstream https://github.com/<dono-original>/personal-project_template.git
+   git remote add upstream https://github.com/Alberttavares/personal-project_template.git
    ```
 
 ---
