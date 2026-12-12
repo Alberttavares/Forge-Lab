@@ -5,12 +5,13 @@ Next.js 16 App Router frontend organized by modules with Atomic Design, Styled C
 ## Requirements
 
 - Node.js `^20.19.0 || ^22.12.0 || >=24.0.0` (verified on Node `v22.13.0`)
-- pnpm `10.x`
+- Yarn `4.16.0` (managed via Corepack and declared in `packageManager`)
 
 ## Setup
 
 ```bash
-pnpm install
+corepack enable
+yarn install
 cp .env.example .env.local
 ```
 
@@ -20,22 +21,22 @@ Set `NEXT_PUBLIC_API_URL` in `.env.local` (for example `http://localhost:8000`).
 
 ```bash
 # Start development server on http://localhost:3000
-pnpm dev
+yarn dev
 
 # Run production build
-pnpm build
+yarn build
 
 # Start production server
-pnpm start
+yarn start
 
 # Run ESLint
-pnpm lint
+yarn lint
 
 # Run TypeScript strict check
-pnpm typecheck
+yarn typecheck
 
 # Run unit and component tests (Vitest + Testing Library)
-pnpm test
+yarn test
 ```
 
 ## Architecture Highlights

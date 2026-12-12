@@ -2,6 +2,7 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "yarn@4.16.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -30,6 +31,7 @@
     "eslint-config-next": "16.5.1",
     "jsdom": "^28.1.0",
     "typescript": "^5",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

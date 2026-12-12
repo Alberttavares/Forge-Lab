@@ -14,4 +14,4 @@
 - **Environment & Infrastructure Tests**: Verify `getEnvironmentConfig()` validation and `normalizeHttpError()` error classification (`timeout`, `network`, `validation`, `http`, `canceled`).
 - **Service Contract Tests**: Use `MockHttpClient` (`src/infrastructure/mocks/`) to prove module services depend strictly on `HttpClient` rather than Axios (`health-service.test.ts`).
 - **Component & UI State Tests**: Render organisms with `<AppProviders services={...}>` to verify `idle`, `loading` (skeleton + disabled action), `success`, `error`, and `reset` transitions (`HealthCheckPanel.test.tsx`).
-- **Static Quality**: ESLint (`pnpm lint`) and strict TypeScript (`pnpm typecheck`).
+- **Static Quality**: ESLint (`yarn lint`) and strict TypeScript (`yarn typecheck`).

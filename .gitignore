@@ -14,6 +14,12 @@ Thumbs.db
 # Dependencies
 node_modules/
 vendor/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # Build & Cache
 .next/
@@ -26,8 +32,6 @@ coverage/
 
 # Logs & Runtime
 *.log
-npm-debug.log*
-pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 storage/*.key
