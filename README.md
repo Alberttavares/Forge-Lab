@@ -119,6 +119,14 @@ corepack enable
 yarn install
 ```
 
+> **Linux / Docker note:** If a preinstalled global `/usr/local/bin/yarn` (`1.22.22`) causes a `packageManager` mismatch error, enable Corepack (removing the legacy `/usr/local/bin/yarn` symlink first if `corepack enable` reports `EEXIST`):
+>
+> ```bash
+> rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg
+> corepack enable
+> corepack prepare yarn@4.16.0 --activate
+> ```
+
 ---
 
 ## 5. Environment Configuration
