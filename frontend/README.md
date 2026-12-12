@@ -15,6 +15,14 @@ yarn install
 cp .env.example .env.local
 ```
 
+> **Linux / Docker note:** If `/usr/local/bin/yarn` (`1.22.22`) is preinstalled and blocks `packageManager: "yarn@4.16.0"`, enable Corepack so its shim takes precedence (or remove the legacy symlink first if needed):
+>
+> ```bash
+> rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg
+> corepack enable
+> corepack prepare yarn@4.16.0 --activate
+> ```
+
 Set `NEXT_PUBLIC_API_URL` in `.env.local` (for example `http://localhost:8000`).
 
 ## Commands
