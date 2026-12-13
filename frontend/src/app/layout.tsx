@@ -1,21 +1,29 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { buildPwaMetadata, resolvePwaConfig } from "@/modules/pwa";
 import { AppProviders } from "./providers";
 import { StyledComponentsRegistry } from "./registry";
 
-export const metadata: Metadata = {
-  title: "Forge Lab",
-  description:
-    "Forge Lab — reusable full-stack template with Laravel REST API and Next.js App Router + Styled Components.",
-};
+export function generateMetadata(): Metadata {
+  return buildPwaMetadata(resolvePwaConfig());
+}
+
+export function generateViewport(): Viewport {
+  const config = resolvePwaConfig();
+  return {
+    themeColor: config.display.themeColor,
+  };
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const config = resolvePwaConfig();
+
   return (
-    <html lang="en">
+    <html lang={config.app.lang}>
       <body>
         <StyledComponentsRegistry>
           <AppProviders>{children}</AppProviders>

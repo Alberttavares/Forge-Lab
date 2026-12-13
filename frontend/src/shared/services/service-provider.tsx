@@ -7,9 +7,12 @@ import {
   type ReactNode,
 } from "react";
 import { AxiosHttpClient, type HttpClient } from "@/infrastructure/http";
+import type { PwaServiceContract } from "@/modules/pwa/contracts/pwa-service.contract";
+import { BrowserPwaService } from "@/modules/pwa/services/browser-pwa.service";
 
 export interface AppServices {
   httpClient: HttpClient;
+  pwaService: PwaServiceContract;
 }
 
 const ServiceContext = createContext<AppServices | null>(null);
@@ -17,6 +20,7 @@ const ServiceContext = createContext<AppServices | null>(null);
 function createDefaultServices(): AppServices {
   return {
     httpClient: new AxiosHttpClient(),
+    pwaService: new BrowserPwaService(),
   };
 }
 

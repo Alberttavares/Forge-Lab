@@ -1,34 +1,32 @@
-# Styled Components with Next.js App Router
+# Styled Components com Next.js App Router
 
-## Why Tailwind CSS Is Not Used
+## Por que Tailwind CSS não é utilizado
 
-This template standardizes styling on **Styled Components** (`v6.x`) with typed theme tokens and co-located `*.styles.ts` files. Tailwind CSS is intentionally excluded.
+O **Forge Lab** padroniza a estilização com **Styled Components** (`v6.x`), tokens tipados de tema e arquivos `*.styles.ts` co-localizados dentro da pasta de cada componente. Tailwind CSS não faz parte da stack.
 
-## SSR and Streaming Configuration
+## Configuração de SSR e Streaming
 
-Next.js App Router renders Server Components and streams HTML by default. To prevent flash of unstyled content (FOUC) and hydration mismatches, Styled Components is configured in three places:
+O Next.js App Router renderiza Server Components e realiza streaming de HTML por padrão. Para evitar FOUC (flash de conteúdo sem estilo) e erros de hidratação, o Styled Components é configurado em três pontos:
 
-1. **Compiler Transform (`frontend/next.config.ts`)**:
+1. **Transformação do Compilador (`frontend/next.config.ts`)**:
    ```ts
-   const nextConfig: NextConfig = {
-     compiler: {
-       styledComponents: true,
-     },
-   };
+   compiler: {
+     styledComponents: true,
+   }
    ```
-   This enables deterministic component IDs and SSR display names via the Next.js SWC compiler.
+   Gera IDs determinísticos e `displayName` consistentes via compilador SWC/Turbopack do Next.js.
 
-2. **Stylesheet Registry (`frontend/src/app/registry.tsx`)**:
-   Uses `ServerStyleSheet`, `StyleSheetManager`, and `useServerInsertedHTML` from `next/navigation` to collect CSS rules during server rendering and flush them into the streamed HTML response.
+2. **Registro de Folhas de Estilo (`frontend/src/app/registry.tsx`)**:
+   Utiliza `ServerStyleSheet`, `StyleSheetManager` e `useServerInsertedHTML` de `next/navigation` para coletar regras CSS no servidor e injetá-las na resposta HTML.
 
-3. **Theme & Global Styles (`frontend/src/app/providers.tsx` & `src/styles/`)**:
-   - `src/styles/theme/tokens.ts` defines neutral design tokens (`colors`, `typography`, `spacing`, `radii`, `shadows`, `breakpoints`).
-   - `src/styles/styled.d.ts` augments `styled-components`' `DefaultTheme` for full TypeScript autocomplete and strict checking.
-   - `src/styles/global/GlobalStyle.ts` defines base CSS reset and typography rules.
-   - `AppProviders` wraps the tree with `ThemeProvider`, `GlobalStyle`, and `ServiceProvider`.
+3. **Tema, Estilos Globais e Providers (`frontend/src/app/providers.tsx` e `src/styles/`)**:
+   - `src/styles/theme/tokens.ts` centraliza tokens de design (`colors`, `typography`, `spacing`, `radii`, `shadows`, `breakpoints`), reutilizados também pelo manifesto PWA (`pwa.config.ts`) e pelos componentes offline (`PwaOfflinePanel`, `PwaInstallBanner`).
+   - `src/styles/styled.d.ts` estende `DefaultTheme` com `AppTheme` para autocompletar e verificação estrita de tipos.
+   - `src/styles/global/GlobalStyle.ts` aplica reset e tipografia base.
+   - `AppProviders` envolve a árvore com `ThemeProvider`, `GlobalStyle`, `ServiceProvider` e `PwaInstallBanner`.
 
-## React 19 & Server/Client Component Rules
+## Regras para React 19 e Server/Client Components
 
-- Any file using `styled-components` (`styled.*`, `createGlobalStyle`, `ThemeProvider`) must run inside a Client Component boundary (`"use client"`).
-- Prefix style-only props with `$` (transient props, e.g., `$variant`, `$status`) so React 19 does not forward unknown attributes to DOM nodes.
-- Keep component styles co-located in `ComponentName.styles.ts` next to `ComponentName.tsx`.
+- Todo arquivo que utiliza `styled.*`, `createGlobalStyle` ou `ThemeProvider` deve rodar em Client Component (`"use client"`).
+- Utilize props transitórias prefixadas com `$` (ex.: `$tone`, `$squirclePath`, `$variant`) para que atributos visuais não sejam repassados ao DOM.
+- Mantenha `NomeDoComponente.styles.ts` na pasta do próprio componente junto a `NomeDoComponente.tsx` e `index.ts`.

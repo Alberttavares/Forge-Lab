@@ -2,16 +2,6 @@
 
 import styled from "styled-components";
 
-export const FooterScene = styled.div`
-  position: relative;
-  width: 100%;
-  padding-bottom: 5.25rem;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
-    padding-bottom: 4rem;
-  }
-`;
-
 export const FooterWrapper = styled.footer`
   position: relative;
   z-index: 2;

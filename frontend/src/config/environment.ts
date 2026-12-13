@@ -11,7 +11,7 @@ function parseApiUrl(rawUrl: string | undefined): string {
 
   if (!trimmed) {
     throw new Error(
-      "Missing required environment variable: NEXT_PUBLIC_API_URL. Set it in .env.local (e.g. http://localhost:8000)."
+      "Missing required environment variable: NEXT_PUBLIC_API_URL. Set it in .env.local (e.g. http://localhost:8000) or in your deployment environment variables before making HTTP requests."
     );
   }
 

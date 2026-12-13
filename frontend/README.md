@@ -1,13 +1,13 @@
-# Frontend (Next.js + TypeScript + Styled Components)
+# Frontend — Forge Lab (Next.js + TypeScript + Styled Components)
 
-Next.js 16 App Router frontend organized by modules with Atomic Design, Styled Components SSR registry, and a dependency-inverted Axios HTTP layer.
+Aplicação frontend em **Next.js 16 (App Router)** organizada em módulos com **Atomic Design**, registro SSR para **Styled Components**, infraestrutura **PWA** nativa e camada HTTP em **Axios** isolada por **Inversão de Dependência**.
 
-## Requirements
+## Pré-requisitos
 
-- Node.js `^20.19.0 || ^22.12.0 || >=24.0.0` (verified on Node `v22.13.0`)
-- Yarn `4.16.0` (managed via Corepack and declared in `packageManager`)
+- **Node.js** `^20.19.0 || ^22.12.0 || >=24.0.0` (validado em Node `v22.13.0`)
+- **Yarn** `4.16.0` (gerenciado via Corepack no campo `packageManager`)
 
-## Setup
+## Configuração inicial
 
 ```bash
 corepack enable
@@ -15,7 +15,7 @@ yarn install
 cp .env.example .env.local
 ```
 
-> **Linux / Docker note:** If `/usr/local/bin/yarn` (`1.22.22`) is preinstalled and blocks `packageManager: "yarn@4.16.0"`, enable Corepack so its shim takes precedence (or remove the legacy symlink first if needed):
+> **Nota Linux / Docker:** se `/usr/local/bin/yarn` (`1.22.22`) estiver pré-instalado e conflitar com `"packageManager": "yarn@4.16.0"`, ative o Corepack removendo o symlink legado caso necessário:
 >
 > ```bash
 > rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg
@@ -23,31 +23,35 @@ cp .env.example .env.local
 > corepack prepare yarn@4.16.0 --activate
 > ```
 
-Set `NEXT_PUBLIC_API_URL` in `.env.local` (for example `http://localhost:8000`).
+Defina `NEXT_PUBLIC_API_URL` em `.env.local` (ex.: `http://localhost:8000`). Opcionalmente, controle o PWA via `NEXT_PUBLIC_PWA_ENABLED=true` e `NEXT_PUBLIC_PWA_DEV=false`.
 
-## Commands
+## Comandos
 
 ```bash
-# Start development server on http://localhost:3000
+# Inicia servidor de desenvolvimento em http://localhost:3000
 yarn dev
 
-# Run production build
+# Gera o build de produção (inclui /, /manifest.webmanifest, /sw.js e /offline)
 yarn build
 
-# Start production server
+# Inicia o servidor de produção (recomendado para testar Service Worker e modo offline)
 yarn start
 
-# Run ESLint
+# Executa ESLint
 yarn lint
 
-# Run TypeScript strict check
+# Verifica tipagem TypeScript estrita
 yarn typecheck
 
-# Run unit and component tests (Vitest + Testing Library)
+# Executa testes unitários e de componentes (Vitest + Testing Library)
 yarn test
+
+# Gera todos os ícones PWA/Apple/Favicon personalizados a partir de public/icons/source.svg (ou source.png)
+yarn pwa:icons
 ```
 
-## Architecture Highlights
+## Destaques da Arquitetura
 
-- **No Tailwind CSS**: Styling uses `styled-components` with `StyledComponentsRegistry` (`src/app/registry.tsx`) and `compiler.styledComponents: true` (`next.config.ts`).
-- **Dependency Inversion**: Modules depend on `HttpClient` (`src/infrastructure/http/contracts/http-client.ts`) and service contracts injected via `ServiceProvider` (`src/shared/services/service-provider.tsx`), never importing Axios directly.
+- **Sem Tailwind CSS:** toda a estilização utiliza `styled-components` com `StyledComponentsRegistry` (`src/app/registry.tsx`) e `compiler.styledComponents: true` (`next.config.ts`).
+- **Inversão de Dependência (DIP):** módulos consomem `HttpClient` (`src/infrastructure/http/contracts/http-client.ts`) e `PwaServiceContract` (`src/modules/pwa/contracts/pwa-service.contract.ts`) injetados pelo `ServiceProvider` (`src/shared/services/service-provider.tsx`).
+- **Suporte a PWA integrado:** rotas públicas organizadas no Route Group `src/app/(pwa)/` (`/manifest.webmanifest`, `/sw.js`, `/offline`, `/favicon.ico`, `/apple-touch-icon.png` e `/pwa-default-icons/*`), ícones customizáveis em `public/icons/` via `yarn pwa:icons` e módulo configurável em `src/modules/pwa/`. Veja os detalhes completos em [Infraestrutura PWA](../docs/architecture/pwa-architecture.md).

@@ -10,10 +10,11 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs",
+    "pwa:icons:default": "node scripts/generate-pwa-icons.mjs --default"
   },
   "dependencies": {
-    "@squircle-js/react": "^1.3.0",
     "axios": "^1.22.0",
     "figma-squircle": "^1.1.0",
     "next": "16.5.1",
@@ -33,6 +34,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^28.1.0",
+    "sharp": "^0.35.6",
     "typescript": "^5",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

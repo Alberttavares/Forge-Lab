@@ -1,70 +1,71 @@
 # Forge Lab (Laravel + Next.js)
 
-Forge Lab is a reusable full-stack repository template containing two independent applications in a single repository:
+O **Forge Lab** é um template full stack reutilizável composto por duas aplicações independentes no mesmo repositório:
 
-- **`backend/`**: PHP + Laravel REST API organized as a modular monolith (`Domain`, `Application`, `Infrastructure`, `Presentation`).
-- **`frontend/`**: Next.js (App Router) + React + TypeScript (strict) + Styled Components + Axios, organized by modules with Atomic Design and explicit Dependency Inversion.
+- **`backend/`**: API REST em PHP + Laravel organizada como monólito modular (`Domain`, `Application`, `Infrastructure`, `Presentation`).
+- **`frontend/`**: aplicação em Next.js (`App Router`) + React + TypeScript (`strict`) + Styled Components + Axios, organizada por módulos com **Atomic Design**, **Inversão de Dependência (DIP)** e suporte nativo e configurável a **Progressive Web App (PWA)**.
 
-No product-specific business domain, entities, or credentials are baked into this template. Only a minimal technical health check integration (`GET /api/v1/health`) is included to validate end-to-end wiring.
+Nenhuma regra de negócio específica ou credencial é embutida no template. O repositório traz apenas o endpoint técnico de health check (`GET /api/v1/health`) e a tela modular de boas-vindas pronta para servir de base a novos projetos.
 
 ---
 
-## 1. Stack & Installed Versions
+## 1. Stack e Versões Instaladas
 
 ### Backend (`backend/`)
 
-| Technology | Version | Notes |
+| Tecnologia | Versão | Observações |
 | --- | --- | --- |
-| PHP | `8.2.23` (`^8.2`) | Environment baseline |
-| Laravel Framework | `12.77.0` (`^12.0`) | Latest stable line supporting PHP 8.2 (Laravel 13 requires PHP `>= 8.3`) |
-| PHPUnit | `11.5.58` | Unit and feature testing |
-| Laravel Pint | `1.30.4` | Code style formatting |
-| Larastan / PHPStan | `3.16.0` / `2.4.0` | Static analysis (level 6) |
+| PHP | `8.2.23` (`^8.2`) | Baseline do ambiente |
+| Laravel Framework | `12.77.0` (`^12.0`) | Linha estável mais recente compatível com PHP 8.2 |
+| PHPUnit | `11.5.58` | Testes unitários e de feature |
+| Laravel Pint | `1.30.4` | Verificação e formatação de código |
+| Larastan / PHPStan | `3.16.0` / `2.4.0` | Análise estática (nível 6) |
 
 ### Frontend (`frontend/`)
 
-| Technology | Version | Notes |
+| Tecnologia | Versão | Observações |
 | --- | --- | --- |
-| Node.js | `v22.13.0` | LTS runtime |
-| Yarn | `4.16.0` | Standardized package manager via Corepack (`yarn.lock`, `packageManager`) |
-| Next.js | `16.5.1` | App Router (`compiler.styledComponents: true`) |
-| React / React DOM | `19.3.1` | Client/Server components |
-| TypeScript | `5.9.3` | Strict mode (`@/*` alias -> `./src/*`) |
-| Styled Components | `6.7.0` | SSR `ServerStyleSheet` registry + typed theme (no Tailwind CSS) |
-| Axios | `1.22.0` | Encapsulated behind `HttpClient` contract |
-| Vitest | `5.1.2` | Unit and component tests with Testing Library |
+| Node.js | `v22.13.0` | Runtime LTS |
+| Yarn | `4.16.0` | Gerenciador padrão via Corepack (`yarn.lock`, `packageManager`) |
+| Next.js | `16.5.1` | App Router + Turbopack (`compiler.styledComponents: true`) |
+| React / React DOM | `19.3.1` | Server/Client components |
+| TypeScript | `5.9.3` | Modo `strict` (alias `@/*` → `./src/*`) |
+| Styled Components | `6.7.0` | Registro SSR (`ServerStyleSheet`) + tema tipado (sem Tailwind CSS) |
+| Axios | `1.22.0` | Encapsulado atrás do contrato `HttpClient` |
+| PWA Nativo | App Router | Manifesto (`/manifest.webmanifest`), Service Worker (`/sw.js`), modo offline (`/offline`) e instalação (`PwaServiceContract`) |
+| Vitest | `5.1.2` | Testes unitários e de componentes com Testing Library |
 | ESLint | `10.17.0` | `eslint-config-next` core-web-vitals + typescript |
 
 ---
 
-## 2. Prerequisites
+## 2. Pré-requisitos
 
-- PHP `>= 8.2` (with standard Laravel extensions: `bcmath`, `ctype`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`, `tokenizer`, `xml`)
+- PHP `>= 8.2` (extensões padrão do Laravel: `bcmath`, `ctype`, `fileinfo`, `json`, `mbstring`, `openssl`, `pdo`, `tokenizer`, `xml`)
 - Composer `>= 2.2`
-- Node.js `>= 22.12.0` (or `^20.19.0`)
-- Corepack enabled (`corepack enable`) for Yarn `4.16.0`
+- Node.js `>= 22.12.0` (ou `^20.19.0`)
+- Corepack habilitado (`corepack enable`) para Yarn `4.16.0`
 
 ---
 
-## 3. Repository Structure
+## 3. Estrutura do Repositório
 
 ```text
 .
 ├── backend/
 │   ├── app/
 │   │   ├── Modules/
-│   │   │   └── System/              # Technical module demonstrating DI & health check
+│   │   │   └── System/              # Módulo técnico de health check e DI
 │   │   │       ├── Application/
 │   │   │       ├── Domain/
 │   │   │       ├── Infrastructure/
 │   │   │       └── Presentation/
-│   │   ├── Shared/                  # Cross-module helpers (e.g. ApiResponse)
+│   │   ├── Shared/                  # Utilitários transversais (ex.: ApiResponse)
 │   │   └── Providers/
 │   ├── bootstrap/
 │   ├── config/
 │   ├── database/
 │   ├── routes/
-│   │   └── api.php                  # Versioned /api/v1 routes
+│   │   └── api.php                  # Rotas versionadas em /api/v1
 │   ├── tests/
 │   │   ├── Feature/
 │   │   └── Unit/
@@ -75,13 +76,16 @@ No product-specific business domain, entities, or credentials are baked into thi
 │   └── pint.json
 ├── frontend/
 │   ├── public/
+│   │   └── icons/                   # Ícones personalizados SVG e PNG (192x192, 512x512, maskable, 180x180 iOS)
 │   ├── src/
-│   │   ├── app/                     # Next.js App Router (layout, page, providers, registry)
-│   │   ├── config/                  # Runtime environment validation
-│   │   ├── infrastructure/          # HttpClient contract, AxiosHttpClient, HttpError, MockHttpClient
-│   │   ├── modules/                 # Feature modules (Atomic Design)
-│   │   ├── shared/                  # Reusable UI primitives, constants, types, ServiceProvider
-│   │   └── styles/                  # Theme tokens, GlobalStyle, DefaultTheme augmentation
+│   │   ├── app/                     # Next.js App Router (layout, page, (pwa)/, providers, registry)
+│   │   ├── config/                  # Validação de variáveis de ambiente
+│   │   ├── infrastructure/          # HttpClient, AxiosHttpClient, HttpError e MockHttpClient
+│   │   ├── modules/
+│   │   │   ├── template-welcome/    # Tela inicial de boas-vindas (Atomic Design)
+│   │   │   └── pwa/                 # Infraestrutura modular de Progressive Web App (inclui assets/LAB..svg)
+│   │   ├── shared/                  # UI compartilhada (Button, FeedbackState, FloatingNavbar), constantes e ServiceProvider
+│   │   └── styles/                  # Tokens do tema, GlobalStyle e tipagem DefaultTheme
 │   ├── .env.example
 │   ├── .yarnrc.yml
 │   ├── next.config.ts
@@ -92,16 +96,15 @@ No product-specific business domain, entities, or credentials are baked into thi
 ├── docs/
 │   ├── architecture/
 │   └── guides/
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## 4. Installing Dependencies
+## 4. Instalação de Dependências
 
 ### Backend
 
@@ -118,7 +121,7 @@ corepack enable
 yarn install
 ```
 
-> **Linux / Docker note:** If a preinstalled global `/usr/local/bin/yarn` (`1.22.22`) causes a `packageManager` mismatch error, enable Corepack (removing the legacy `/usr/local/bin/yarn` symlink first if `corepack enable` reports `EEXIST`):
+> **Nota Linux / Docker:** caso um `/usr/local/bin/yarn` (`1.22.22`) pré-instalado cause conflito com `"packageManager": "yarn@4.16.0"`, remova o symlink legado antes de ativar o Corepack:
 >
 > ```bash
 > rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg
@@ -128,7 +131,7 @@ yarn install
 
 ---
 
-## 5. Environment Configuration
+## 5. Configuração de Variáveis de Ambiente
 
 ### Backend (`backend/.env`)
 
@@ -138,14 +141,15 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Key variables in `backend/.env`:
+Principais variáveis em `backend/.env`:
 
+- `APP_NAME="Forge Lab API"`
 - `APP_URL=http://localhost:8000`
 - `APP_VERSION=1.0.0`
 - `FRONTEND_URL=http://localhost:3000`
-- `CORS_ALLOWED_ORIGINS="${FRONTEND_URL}"` — comma-separated list of allowed origins (required explicitly in production)
-- `CORS_SUPPORTS_CREDENTIALS=false` — enable only if using cookie-based cross-origin auth
-- `DB_CONNECTION=sqlite` (or `mysql` / `pgsql` depending on your database)
+- `CORS_ALLOWED_ORIGINS="${FRONTEND_URL}"` — lista de origens permitidas separadas por vírgula
+- `CORS_SUPPORTS_CREDENTIALS=false` — habilite apenas quando utilizar autenticação baseada em cookies cross-origin
+- `DB_CONNECTION=sqlite` (ou `mysql` / `pgsql`)
 
 ### Frontend (`frontend/.env.local`)
 
@@ -154,133 +158,135 @@ cd frontend
 cp .env.example .env.local
 ```
 
-Key variables in `frontend/.env.local`:
+Principais variáveis em `frontend/.env.local`:
 
-- `NEXT_PUBLIC_API_URL=http://localhost:8000` — required and validated at startup
-- `NEXT_PUBLIC_API_TIMEOUT_MS=10000` — positive integer timeout in milliseconds
-- `NEXT_PUBLIC_API_WITH_CREDENTIALS=false` — matches backend CORS credentials setting
+- `NEXT_PUBLIC_API_URL=http://localhost:8000` — URL base da API Laravel. É validada sob demanda quando uma requisição HTTP é executada via `AxiosHttpClient` (com erro explícito caso ausente ou inválida), permitindo realizar `yarn build` e publicar apenas o frontend mesmo antes de configurar o backend. Em produção (ex.: Vercel), configure essa variável nas Environment Variables antes de consumir rotas da API.
+- `NEXT_PUBLIC_API_TIMEOUT_MS=10000` — timeout em milissegundos (inteiro positivo)
+- `NEXT_PUBLIC_API_WITH_CREDENTIALS=false` — compatível com a configuração de CORS do backend
+- `NEXT_PUBLIC_PWA_ENABLED=true` — habilita ou desabilita o suporte a PWA sem alterar arquivos
+- `NEXT_PUBLIC_PWA_DEV=false` — mantém o Service Worker desativado em `yarn dev` por padrão
+- `NEXT_PUBLIC_PWA_USE_DEFAULT_ICON=true` — controla o ícone do PWA (`true` usa o ícone padrão em `frontend/src/modules/pwa/assets/LAB..svg`; `false` usa os ícones personalizados em `frontend/public/icons/`)
 
-> Never place secrets, private keys, or internal credentials in `NEXT_PUBLIC_*` variables.
+> Nunca armazene segredos, tokens privados ou credenciais internas em variáveis `NEXT_PUBLIC_*`.
 
 ---
 
-## 6. Running the Applications
+## 6. Executando as Aplicações
 
-Run each application in its own terminal:
+Execute cada aplicação em seu próprio terminal:
 
-### Start Backend
+### Iniciar Backend
 
 ```bash
 cd backend
 php artisan serve
-# Listening on http://127.0.0.1:8000
+# Disponível em http://127.0.0.1:8000
 ```
 
-Test the health endpoint directly:
+Teste o endpoint de health check diretamente:
 
 ```bash
 curl -i http://127.0.0.1:8000/api/v1/health
 ```
 
-### Start Frontend
+### Iniciar Frontend
 
 ```bash
 cd frontend
 yarn dev
-# Listening on http://localhost:3000
+# Disponível em http://localhost:3000
 ```
 
-Open `http://localhost:3000` to view the starter workspace.
+Para validar o PWA completo (Service Worker, cache e modo offline) localmente em modo produção:
+
+```bash
+cd frontend
+yarn build
+yarn start
+# Disponível em http://localhost:3000
+```
 
 ---
 
-## 7. Running Tests & Quality Checks
+## 7. Testes e Verificações de Qualidade
 
 ### Backend
 
 ```bash
 cd backend
-composer test        # PHPUnit unit and feature tests
-composer lint:check  # Laravel Pint style check
-composer analyse     # PHPStan + Larastan static analysis
+composer test        # Testes unitários e de feature (PHPUnit)
+composer lint:check  # Verificação de estilo (Laravel Pint)
+composer analyse     # Análise estática (PHPStan + Larastan nível 6)
 ```
 
 ### Frontend
 
 ```bash
 cd frontend
-yarn test            # Vitest unit and component tests
-yarn typecheck       # TypeScript strict verification
+yarn test            # Testes unitários e de componentes (Vitest + Testing Library)
+yarn typecheck       # Verificação estrita TypeScript
 yarn lint            # ESLint
-yarn build           # Production Next.js build
+yarn build           # Build de produção Next.js
 ```
 
 ---
 
-## 8. Adding a New Module (Backend)
+## 8. Suporte a Progressive Web App (PWA)
 
-Example: adding a hypothetical `Billing` module (`app/Modules/Billing/`):
+O Forge Lab inclui infraestrutura PWA modular em `frontend/src/modules/pwa/`:
 
-1. **Domain**: Create `Domain/Contracts/InvoiceGatewayInterface.php` and domain value objects/entities.
-2. **Application**: Create `Application/Actions/CreateInvoiceAction.php` injecting `InvoiceGatewayInterface`.
-3. **Infrastructure**: Implement `InvoiceGatewayInterface` and bind it in `Infrastructure/Providers/BillingServiceProvider.php`, registering the provider in `bootstrap/providers.php`.
-4. **Presentation**: Create thin controllers, `FormRequest` classes, and `JsonResource` classes under `Presentation/Http/`, returning `ApiResponse::success(...)`.
-5. **Routing**: Add versioned routes inside `Route::prefix('v1')->group(...)` in `routes/api.php`.
-6. **Tests**: Add Unit tests mocking the contract and Feature tests against `/api/v1/...`.
+- **Configuração centralizada** em `src/modules/pwa/config/pwa.config.ts` (`resolvePwaConfig`, `pwaConfig`).
+- **Seleção global de ícone** via `NEXT_PUBLIC_PWA_USE_DEFAULT_ICON`: usa `src/modules/pwa/assets/LAB..svg` (`/pwa-default-icons/icon.svg`) junto de suas versões PNG/ICO derivadas em `/pwa-default-icons/*` (inclui Apple `180x180`/`167x167`/`152x152`) quando `true` (padrão/fallback seguro), ou os ícones personalizados de `public/icons/` quando `false` (geráveis automaticamente via `yarn pwa:icons` a partir de `public/icons/source.svg` ou `source.png`).
+- **Rotas agrupadas em `src/app/(pwa)/`**: `/manifest.webmanifest`, `/sw.js`, `/offline`, `/favicon.ico`, `/apple-touch-icon.png` e `/pwa-default-icons/*` ficam organizados em um único Route Group sem alterar URLs públicas.
+- **Service Worker** em `/sw.js` (`src/app/sw.js/route.ts`) com estratégias de cache segmentadas (`NetworkFirst` em navegações com fallback `/offline`, `CacheFirst` para `/_next/static/`, `StaleWhileRevalidate` para ícones/imagens), limpeza automática de caches antigos e exclusão rigorosa de rotas de API (`/api/`, `/sanctum/`, `/auth/` e headers `Authorization`).
+- **Fallback offline** em `/offline` (`src/app/offline/page.tsx`) com recuperação automática ao restabelecer a conexão.
+- **Instalação desacoplada** via `PwaServiceContract` (`BrowserPwaService` / `MockPwaService`), hook `usePwaInstall()` e banner discreto `PwaInstallBanner` compatível com Chromium (Android/Desktop) e instruções específicas para Safari no iOS.
 
----
-
-## 9. Adding a New Module (Frontend)
-
-Example: adding a hypothetical `billing` module (`src/modules/billing/`):
-
-1. Create `types/`, `utils/`, `assets/`, `mocks/`, `skeletons/`, `atoms/`, `molecules/`, `organisms/`, `templates/`.
-2. Define `BillingServiceContract` and `HttpBillingService` in `services/`, injecting `HttpClient` (never import Axios directly).
-3. Register the service in the Composition Root (`src/shared/services/service-provider.tsx`).
-4. Create module hooks in `hooks/` reading `useServices()`.
-5. Wire the route page in `src/app/<route>/page.tsx` importing the module's template.
-6. Test services with `MockHttpClient` (`src/infrastructure/mocks/`) and UI with `<AppProviders services={...}>`.
+Consulte todos os detalhes de uso, personalização, desativação e requisitos de produção em [Infraestrutura PWA](docs/architecture/pwa-architecture.md).
 
 ---
 
-## 10. Architecture & Conventions Documentation
+## 9. Documentação Arquitetural
 
-- [Backend Modular Architecture](docs/architecture/backend-modular-architecture.md)
-- [Frontend Modules & Atomic Design](docs/architecture/frontend-modules-and-atomic-design.md)
-- [Styled Components with Next.js App Router](docs/architecture/styled-components-app-router.md)
-- [HTTP Communication Flow & Dependency Inversion](docs/architecture/http-communication-flow.md)
-- [Testing Strategy](docs/architecture/testing-strategy.md)
-- [Guide: Adding a Feature End-to-End](docs/guides/adding-a-feature-end-to-end.md)
+- [Arquitetura Modular Backend (Laravel)](docs/architecture/backend-modular-architecture.md)
+- [Módulos Frontend e Atomic Design](docs/architecture/frontend-modules-and-atomic-design.md)
+- [Infraestrutura PWA — Arquitetura e Guia de Uso](docs/architecture/pwa-architecture.md)
+- [Styled Components com Next.js App Router](docs/architecture/styled-components-app-router.md)
+- [Fluxo HTTP e Inversão de Dependência](docs/architecture/http-communication-flow.md)
+- [Estratégia de Testes e Qualidade](docs/architecture/testing-strategy.md)
+- [Guia: Adicionando uma Funcionalidade Ponta a Ponta](docs/guides/adding-a-feature-end-to-end.md)
+- [Guia de Contribuição](CONTRIBUTING.md)
+- [Política de Segurança](SECURITY.md)
 
 ---
 
-## 11. Using This Repository for a New Project
+## 10. Como Utilizar este Repositório em um Novo Projeto
 
-### Option A: GitHub Template
+### Opção A: GitHub Template
 
-Click **Use this template** -> **Create a new repository** on GitHub, then clone your new repository.
+Clique em **Use this template** → **Create a new repository** no GitHub e clone o repositório recém-criado.
 
-### Option B: Manual Clone
+### Opção B: Clone Manual
 
 ```bash
-git clone https://github.com/Alberttavares/Forge-Lab.git my-new-project
-cd my-new-project
+git clone https://github.com/Alberttavares/Forge-Lab.git meu-novo-projeto
+cd meu-novo-projeto
 rm -rf .git
 git init
 ```
 
-Then update `LICENSE`, `README.md`, `backend/.env.example` (`APP_NAME`), and `frontend/package.json` (`name`) for your product.
+Em seguida, atualize `LICENSE`, `README.md`, `backend/.env.example` (`APP_NAME`), `frontend/src/modules/pwa/config/pwa.config.ts` (`app`), gere seus ícones com `yarn pwa:icons` (colocando `frontend/public/icons/source.svg` ou `source.png` e definindo `NEXT_PUBLIC_PWA_USE_DEFAULT_ICON=false`) e ajuste `frontend/package.json` (`name`) conforme o seu projeto.
 
 ---
 
-## 12. Production Readiness Checklist (For Derived Projects)
+## 11. Checklist de Produção (Projetos Derivados)
 
-Before deploying any project built from this template to production:
+Antes de publicar em produção um projeto derivado do Forge Lab:
 
-- [ ] Choose and configure your production database driver (`mysql`, `pgsql`, etc.) and run migrations.
-- [ ] Choose and configure your authentication strategy (e.g., Sanctum, OAuth/OIDC, or session cookies) and update `CORS_SUPPORTS_CREDENTIALS` accordingly.
-- [ ] Set `APP_ENV=production`, `APP_DEBUG=false`, and generate a secure `APP_KEY`.
-- [ ] Set `CORS_ALLOWED_ORIGINS` strictly to your production frontend origin(s).
-- [ ] Configure `NEXT_PUBLIC_API_URL` to your production HTTPS API URL.
-- [ ] Configure API rate limiting, structured log shipping, and queue workers if background jobs are added.
-- [ ] Verify CI checks pass using committed lockfiles (`composer.lock`, `yarn.lock`).
+- [ ] Definir o driver de banco de dados de produção (`mysql`, `pgsql`, etc.) e executar migrações.
+- [ ] Configurar estratégia de autenticação e atualizar `CORS_SUPPORTS_CREDENTIALS` conforme necessário.
+- [ ] Definir `APP_ENV=production`, `APP_DEBUG=false` e gerar uma `APP_KEY` segura.
+- [ ] Restringir `CORS_ALLOWED_ORIGINS` exclusivamente às origens de produção do frontend.
+- [ ] Configurar `NEXT_PUBLIC_API_URL` com a URL HTTPS da API de produção.
+- [ ] Servir o frontend com HTTPS válido para habilitar o Service Worker e instalação PWA em produção.
+- [ ] Verificar que todos os checks de CI (`composer.lock` e `yarn.lock`) passam sem erros.
