@@ -46,27 +46,47 @@ function mapResponse<T>(response: AxiosResponse<T>): HttpResponse<T> {
 }
 
 export class AxiosHttpClient implements HttpClient {
-  private readonly client: AxiosInstance;
+  private client: AxiosInstance | null;
+  private readonly explicitConfig?: HttpConfig;
 
-  constructor(config: HttpConfig = createHttpConfig()) {
-    this.client = axios.create({
+  constructor(config?: HttpConfig) {
+    this.explicitConfig = config;
+    // Defer env validation when no explicit config is given so static prerendering
+    // and frontend-only deploys do not fail before any HTTP request is issued.
+    this.client = config ? this.createAxiosInstance(config) : null;
+  }
+
+  private createAxiosInstance(config: HttpConfig): AxiosInstance {
+    const instance = axios.create({
       baseURL: config.baseUrl,
       timeout: config.timeoutMs,
       withCredentials: config.withCredentials,
       headers: { ...config.defaultHeaders },
     });
 
-    this.client.interceptors.response.use(
+    instance.interceptors.response.use(
       (response) => response,
       (error) => Promise.reject(normalizeHttpError(error))
     );
+
+    return instance;
+  }
+
+  private getClient(): AxiosInstance {
+    if (!this.client) {
+      this.client = this.createAxiosInstance(
+        this.explicitConfig ?? createHttpConfig()
+      );
+    }
+
+    return this.client;
   }
 
   public async get<TResponse>(
     url: string,
     config?: HttpRequestConfig
   ): Promise<HttpResponse<TResponse>> {
-    const response = await this.client.get<TResponse>(
+    const response = await this.getClient().get<TResponse>(
       url,
       mapRequestConfig(config)
     );
@@ -78,7 +98,7 @@ export class AxiosHttpClient implements HttpClient {
     body?: TBody,
     config?: HttpRequestConfig
   ): Promise<HttpResponse<TResponse>> {
-    const response = await this.client.post<TResponse>(
+    const response = await this.getClient().post<TResponse>(
       url,
       body,
       mapRequestConfig(config)
@@ -91,7 +111,7 @@ export class AxiosHttpClient implements HttpClient {
     body?: TBody,
     config?: HttpRequestConfig
   ): Promise<HttpResponse<TResponse>> {
-    const response = await this.client.put<TResponse>(
+    const response = await this.getClient().put<TResponse>(
       url,
       body,
       mapRequestConfig(config)
@@ -104,7 +124,7 @@ export class AxiosHttpClient implements HttpClient {
     body?: TBody,
     config?: HttpRequestConfig
   ): Promise<HttpResponse<TResponse>> {
-    const response = await this.client.patch<TResponse>(
+    const response = await this.getClient().patch<TResponse>(
       url,
       body,
       mapRequestConfig(config)
@@ -116,7 +136,7 @@ export class AxiosHttpClient implements HttpClient {
     url: string,
     config?: HttpRequestConfig
   ): Promise<HttpResponse<TResponse>> {
-    const response = await this.client.delete<TResponse>(
+    const response = await this.getClient().delete<TResponse>(
       url,
       mapRequestConfig(config)
     );

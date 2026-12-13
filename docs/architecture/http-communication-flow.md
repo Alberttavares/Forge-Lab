@@ -57,5 +57,7 @@ UI Component
 ## Server Components vs Client Components
 
 - `ServiceProvider` and `useServices()` are Client Components intended for interactive browser requests using `NEXT_PUBLIC_API_URL`.
+- `AxiosHttpClient` resolves `createHttpConfig()` lazily when an HTTP method (`get`, `post`, `put`, `patch`, `delete`) is invoked. As a result, static page prerendering (`yarn build`) and frontend-only deployments succeed without `NEXT_PUBLIC_API_URL` configured, while any actual HTTP call without a valid `NEXT_PUBLIC_API_URL` fails explicitly with a clear configuration error (no silent `localhost` or dummy URL fallback).
+- Configure `NEXT_PUBLIC_API_URL` in `frontend/.env.local` for local development (e.g. `http://localhost:8000`) and in your hosting platform's environment variables (such as Vercel) for production builds that consume the backend API.
 - `AxiosHttpClient` and module services built on `HttpClient` are plain TypeScript classes with zero React dependency, so they can also be instantiated directly in unit tests or server-side helpers when needed.
 - Never place secrets, private tokens, or internal URLs in `NEXT_PUBLIC_*` environment variables.

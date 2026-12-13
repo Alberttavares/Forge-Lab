@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider } from "styled-components";
+import { PwaInstallBanner } from "@/modules/pwa";
 import {
   ServiceProvider,
   type AppServices,
@@ -18,7 +19,10 @@ export function AppProviders({ children, services }: AppProvidersProps) {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <ServiceProvider services={services}>{children}</ServiceProvider>
+      <ServiceProvider services={services}>
+        {children}
+        <PwaInstallBanner />
+      </ServiceProvider>
     </ThemeProvider>
   );
 }
